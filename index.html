@@ -1,127 +1,1267 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Explore RoboFiesta 2026 — a celebration of robotics, coding and innovation." />
-  <title>RoboFiesta 2026 | Build the Future</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RoboFiesta 2026 at RVITM - Build the Future. Explore robotics, coding, web development and cybersecurity events.">
+<title>RoboFiesta 2026 | Build the Future</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080b12;
+  --surface: #111722;
+  --surface2: #171f2d;
+  --accent: #ffc400;
+  --accent2: #ff8a00;
+  --text: #f5f7fb;
+  --muted: #a0a9bb;
+  --border: rgba(255,255,255,.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8%;
+  background: rgba(8,11,18,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #111;
+  font-size: 24px;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav a {
+  color: var(--muted);
+  transition: .2s;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.nav-cta {
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #111 !important;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.section {
+  padding: 100px 8%;
+}
+
+.hero {
+  min-height: 85vh;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+  background:
+    radial-gradient(circle at 75% 45%, rgba(255,196,0,.10), transparent 35%),
+    var(--bg);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 15px var(--accent);
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 1.04;
+  letter-spacing: -3px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #ffc400, #ff8a00);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.button {
+  display: inline-flex;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #111;
+  border: none;
+}
+
+.button-ghost {
+  color: white;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 45px;
+}
+
+.hero-meta strong {
+  display: block;
+  font-size: 19px;
+  color: var(--accent);
+}
+
+.hero-meta span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.hero-art {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.robot {
+  width: 190px;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+  z-index: 2;
+}
+
+.robot-head {
+  height: 145px;
+  border: 4px solid var(--accent);
+  background: linear-gradient(145deg,#263346,#0e1420);
+  border-radius: 40px;
+  position: relative;
+  box-shadow: 0 0 45px rgba(255,196,0,.2);
+}
+
+.antenna {
+  width: 4px;
+  height: 35px;
+  background: var(--accent);
+  margin: auto;
+  position: relative;
+}
+
+.antenna:before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  top: -8px;
+  left: -5px;
+}
+
+.eyes {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 42px;
+}
+
+.eyes i {
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.robot-mouth {
+  width: 45px;
+  height: 5px;
+  background: var(--accent);
+  margin: 20px auto;
+  border-radius: 5px;
+}
+
+.robot-body {
+  width: 150px;
+  height: 115px;
+  margin: 15px auto;
+  background: linear-gradient(145deg,#263346,#0e1420);
+  border: 3px solid #536175;
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+}
+
+.core {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 5px solid var(--accent);
+  box-shadow: 0 0 30px rgba(255,196,0,.5);
+}
+
+.robot-arm {
+  position: absolute;
+  top: 200px;
+  width: 30px;
+  height: 85px;
+  background: #263346;
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+}
+
+.arm-left {
+  left: -20px;
+  transform: rotate(20deg);
+}
+
+.arm-right {
+  right: -20px;
+  transform: rotate(-20deg);
+}
+
+.orbit {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255,196,0,.2);
+  border-radius: 50%;
+}
+
+.orbit-two {
+  width: 430px;
+  height: 430px;
+  border-color: rgba(255,255,255,.06);
+}
+
+.art-label {
+  position: absolute;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.label-top {
+  top: 30px;
+}
+
+.label-bottom {
+  bottom: 20px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.stats-strip {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 35px 8%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-strip strong {
+  display: block;
+  font-size: 30px;
+  color: var(--accent);
+  text-align: center;
+}
+
+.stats-strip span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.content-section {
+  background: #0c1018;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 45px;
+}
+
+.section-heading h2,
+.schedule-inner h2,
+.about-panel h2,
+.register-copy h2,
+.faq-section h2 {
+  font-size: clamp(35px,4vw,55px);
+  line-height: 1.1;
+}
+
+.section-intro {
+  max-width: 430px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.event-tools {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 16px;
+  width: 300px;
+  max-width: 100%;
+}
+
+.search-box input {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  width: 100%;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  padding: 10px 15px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--accent);
+  color: #111;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.event-card {
+  background: linear-gradient(145deg,#151c28,#0e131c);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 16px;
+  transition: .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 45px rgba(255,196,0,.08);
+}
+
+.featured-card {
+  border-color: rgba(255,196,0,.45);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-number {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.event-icon {
+  color: var(--accent);
+  font-size: 26px;
+}
+
+.card-category {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-top: 28px;
+}
+
+.event-card h3 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.event-card > p:not(.card-category) {
+  color: var(--muted);
+  line-height: 1.7;
+  min-height: 80px;
+}
+
+.event-facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.event-facts span {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.event-facts b {
+  color: white;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 30px;
+  line-height: 1.7;
+}
+
+.schedule-section {
+  background: radial-gradient(circle at 10% 50%,rgba(255,196,0,.08),transparent 35%),#090d14;
+}
+
+.schedule-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.timeline {
+  border-left: 1px solid var(--accent);
+  padding-left: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline-item time {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.timeline-item b,
+.timeline-item span {
+  display: block;
+  margin-top: 8px;
+}
+
+.timeline-item span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.about-section {
+  background: #0c1018;
+}
+
+.about-panel {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 60px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.about-symbol {
+  font-size: 100px;
+  color: var(--accent);
+  text-align: center;
+}
+
+.about-panel p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 20px 0;
+}
+
+.register-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  background: #090d14;
+}
+
+.register-copy p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.register-note {
+  border-left: 3px solid var(--accent);
+  padding: 15px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.registration-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 16px;
+}
+
+.registration-form h3 {
+  margin-bottom: 25px;
+}
+
+.registration-form h3 span {
+  font-size: 10px;
+  color: var(--accent);
+  margin-left: 10px;
+}
+
+.registration-form label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.registration-form input,
+.registration-form select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px;
+  background: #090d14;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 8px;
+}
+
+.registration-form select option {
+  background: #111722;
+}
+
+.submit-button {
+  width: 100%;
+}
+
+.form-message {
+  color: var(--accent);
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.privacy-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+.faq-section {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 60px;
+  background: #0c1018;
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq-list details p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+.footer {
+  padding: 50px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  background: #07090e;
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.back-top {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.footer-disclaimer {
+  width: 100%;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+@media(max-width:1000px) {
+  .event-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: 430px;
+  }
+
+  .schedule-inner,
+  .register-section,
+  .faq-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:700px) {
+  .site-header {
+    padding: 15px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #0c1018;
+    padding: 25px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .section {
+    padding: 70px 6%;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-panel {
+    grid-template-columns: 1fr;
+    padding: 30px;
+  }
+
+  .about-symbol {
+    font-size: 60px;
+  }
+
+  .hero-meta {
+    gap: 20px;
+  }
+
+  .orbit {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit-two {
+    width: 340px;
+    height: 340px;
+  }
+
+  .registration-form {
+    padding: 25px;
+  }
+
+  .stats-strip {
+    text-align: center;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="RoboFiesta home"><span class="brand-mark">R</span><span>ROBO<span class="accent">FIESTA</span><small>2026 · BUILD THE FUTURE</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav" id="mainNav" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#about">About</a><a class="nav-cta" href="#register">Register</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero section" id="home">
-      <div class="hero-grid"></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> THE ROBOTICS & INNOVATION FEST</p>
-        <h1>Imagine it.<br /><span class="gradient-text">Build it.</span><br />Bring it to life.</h1>
-        <p class="hero-description">A meeting ground for curious minds, creative coders and future builders. Explore challenges, meet innovators and make something extraordinary.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#events">Explore events <span>↗</span></a><a class="button button-ghost" href="#about">Discover RoboFiesta</a></div>
-        <div class="hero-meta"><div><strong>09 DEC</strong><span>2026 · FEST DATE</span></div><div><strong>RVITM</strong><span>VENUE · CONFIRM DETAILS</span></div><div><strong>IDEAS → IMPACT</strong><span>THE ROBOFIESTA SPIRIT</span></div></div>
+<header class="site-header">
+  <a class="brand" href="#home">
+    <span class="brand-mark">R</span>
+    <span>ROBO<span class="accent">FIESTA</span>
+      <small>2026 · BUILD THE FUTURE</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#events">Events</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#about">About</a>
+    <a href="#register" class="nav-cta">Register</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero section" id="home">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span> ROBOTICS & INNOVATION FEST</p>
+
+    <h1>Imagine it.<br><span class="gradient-text">Build it.</span><br>Bring it to life.</h1>
+
+    <p class="hero-description">
+      A meeting ground for curious minds, creative coders and future builders.
+      Explore challenges, meet innovators and make something extraordinary.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button button-primary" href="#events">Explore Events ↗</a>
+      <a class="button button-ghost" href="#about">Discover RoboFiesta</a>
+    </div>
+
+    <div class="hero-meta">
+      <div><strong>09–10 DEC</strong><span>2026 · EVENT DATES</span></div>
+      <div><strong>RVITM</strong><span>EVENT VENUE</span></div>
+      <div><strong>7 EVENTS</strong><span>CHOOSE YOUR CHALLENGE</span></div>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="orbit"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div class="robot">
+      <div class="antenna"></div>
+      <div class="robot-head">
+        <div class="eyes"><i></i><i></i></div>
+        <div class="robot-mouth"></div>
       </div>
-      <div class="hero-art" aria-label="Decorative futuristic robot illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="robot"><div class="antenna"></div><div class="robot-head"><div class="ear ear-left"></div><div class="ear ear-right"></div><div class="eyes"><i></i><i></i></div><div class="robot-mouth"></div></div><div class="robot-neck"></div><div class="robot-body"><span class="core"></span><i class="body-line"></i></div><div class="robot-arm arm-left"></div><div class="robot-arm arm-right"></div></div><span class="art-label label-top">SYSTEM ONLINE <b>●</b></span><span class="art-label label-bottom">CURIOSITY IS THE ENGINE</span></div>
-      <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
-    </section>
-
-    <section class="stats-strip" aria-label="Festival highlights"><div><strong>01</strong><span>ONE DAY OF IDEAS</span></div><div><strong>∞</strong><span>WAYS TO INNOVATE</span></div><div><strong>YOU</strong><span>ARE THE NEXT BUILDER</span></div></section>
-
-    <section class="section content-section" id="events">
-      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>Events that spark<br /><span class="gradient-text">big ideas.</span></h2></div><p class="section-intro">Find your arena, team up and put your skills to the test. Select an event to see its details.</p></div>
-      <div class="event-tools"><label class="search-box"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search events..." aria-label="Search events" /></label><div class="filter-buttons" role="group" aria-label="Filter events"><button class="filter active" data-filter="all">All events</button><button class="filter" data-filter="coding">Coding</button><button class="filter" data-filter="debugging">Debugging</button></div></div>
-      <div class="event-grid" id="eventGrid">
-        <article class="event-card" data-category="coding" data-search="code battle coding programming competition"><div class="card-top"><span class="event-number">EVENT / 01</span><span class="event-icon">⌘</span></div><p class="card-category">CODING · SPEED · LOGIC</p><h3>Code Battle</h3><p>Think fast, write clean code and solve timed programming challenges alongside fellow coders.</p><div class="event-facts"><span>TEAM SIZE <b>1–2</b></span><span>FORMAT <b>Timed rounds</b></span></div><button class="text-button details-button" data-event="code">View event details <span>↗</span></button></article>
-        <article class="event-card featured-card" data-category="debugging" data-search="bug squash debugging syntax logic bugs"><div class="card-top"><span class="event-number">EVENT / 02</span><span class="event-icon">⌁</span></div><p class="card-category">DEBUGGING · LOGIC · PRECISION</p><h3>Bug Squash</h3><p>Track down tricky errors, understand the logic and turn broken code into working solutions.</p><div class="event-facts"><span>TEAM SIZE <b>1–2</b></span><span>FORMAT <b>3 rounds</b></span></div><button class="text-button details-button" data-event="bug">View event details <span>↗</span></button></article>
-      </div>
-      <p class="small-note">Event information shown here is a starter draft. Organizers should verify rules, prizes, contacts and registration details before publishing.</p>
-    </section>
-
-    <section class="schedule-section" id="schedule"><div class="section schedule-inner"><div><p class="eyebrow">PLAN YOUR DAY</p><h2>One day.<br /><span class="gradient-text">Many possibilities.</span></h2><p class="section-intro">Check back for the confirmed fest timetable. The sample Build Your Web schedule below is included as a project reference.</p></div><div class="timeline"><div class="timeline-item"><time>11:00 AM</time><div><b>Build begins</b><span>Choose a problem statement and start creating.</span></div></div><div class="timeline-item"><time>11:30 AM – 3:00 PM</time><div><b>Build & commit</b><span>Push meaningful progress every 30 minutes.</span></div></div><div class="timeline-item"><time>3:00 PM</time><div><b>Submission deadline</b><span>Live URL, repository and demo video due.</span></div></div><div class="timeline-item"><time>After 3:00 PM</time><div><b>Judging</b><span>Show the working project to the judges.</span></div></div></div></div></section>
-
-    <section class="section content-section about-section" id="about"><div class="about-panel"><div class="about-symbol">✳</div><div><p class="eyebrow">MORE THAN A FEST</p><h2>Curiosity meets<br /><span class="gradient-text">creation.</span></h2><p>RoboFiesta brings people together to explore technology, experiment with ideas and learn by building. Whether you love code, robots or solving problems, there is a place to start.</p><a class="text-button" href="#register">Be part of it <span>↗</span></a></div></div></section>
-
-    <section class="section register-section" id="register"><div class="register-copy"><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Ready to<br /><span class="gradient-text">join in?</span></h2><p>Use this demo form to preview the registration experience. It does not send or save personal information.</p><div class="register-note">✦ Official registration link and organizer contact: <b>to be added by organizers</b>.</div></div><form class="registration-form" id="registrationForm" novalidate><h3>Interest form <span>DEMO</span></h3><label>Full name<input name="name" type="text" placeholder="Your name" required minlength="2" /></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>Choose an event<select name="event" required><option value="">Select an event</option><option>Code Battle</option><option>Bug Squash</option></select></label><label>Team name <span class="optional">(optional)</span><input name="team" type="text" placeholder="Your team name" /></label><button class="button button-primary submit-button" type="submit">Preview registration <span>↗</span></button><p class="form-message" id="formMessage" role="status" aria-live="polite"></p><p class="privacy-note">Demo only · No data is transmitted or stored.</p></form></section>
-
-    <section class="faq-section section"><div><p class="eyebrow">GOOD TO KNOW</p><h2>Quick <span class="gradient-text">answers.</span></h2></div><div class="faq-list"><details><summary>Where will RoboFiesta take place?</summary><p>The provided event brief lists RVITM as the venue. Confirm the full address and room details with the organizers before publishing.</p></details><details><summary>Can I participate with a teammate?</summary><p>The event information supplied for Code Battle and Bug Squash lists a team size of 1–2 members.</p></details><details><summary>Where can I find official registration?</summary><p>The official registration URL and organizer contact should be added here once confirmed.</p></details></div></section>
-  </main>
-
-  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">R</span><span>ROBO<span class="accent">FIESTA</span><small>2026 · BUILD THE FUTURE</small></span></a><p>Made for curious minds and future builders.</p><a href="#home" class="back-top">BACK TO TOP ↑</a><small class="footer-disclaimer">Unofficial student project prototype · Confirm all event information with organizers.</small></footer>
-
-  <dialog class="event-dialog" id="eventDialog"><button class="dialog-close" id="dialogClose" aria-label="Close details">×</button><p class="eyebrow">EVENT DETAILS</p><h2 id="dialogTitle">Event</h2><p id="dialogDescription"></p><div class="dialog-facts" id="dialogFacts"></div><p class="small-note">Confirm the final rules, prize details and contact with the organizers.</p><a class="button button-primary" href="#register" id="dialogRegister">Go to interest form <span>↗</span></a></dialog>
-
-<section id="events">
-  <h2 class="section-title">TECHNICAL EVENTS</h2>
-
-  <div class="events-container">
-
-    <div class="event-card">
-      <span class="event-number">01</span>
-      <h3>Robo Race</h3>
-      <p>Date: 09/12/2026</p>
-      <p>Team Size: 1–4</p>
-      <p>Prize Pool: ₹8,000</p>
+      <div class="robot-body"><span class="core"></span></div>
+      <div class="robot-arm arm-left"></div>
+      <div class="robot-arm arm-right"></div>
     </div>
 
-    <div class="event-card">
-      <span class="event-number">02</span>
-      <h3>Robo Sumo</h3>
-      <p>Date: 09/12/2026</p>
-      <p>Team Size: 1–4</p>
-      <p>Prize Pool: ₹6,000</p>
-    </div>
-
-    <div class="event-card">
-      <span class="event-number">03</span>
-      <h3>Build Your Web</h3>
-      <p>Date: 09/12/2026</p>
-      <p>Team Size: 1–4</p>
-      <p>Prize Pool: ₹5,000</p>
-    </div>
-
-    <div class="event-card">
-      <span class="event-number">04</span>
-      <h3>Tech Auction</h3>
-      <p>Date: 10/12/2026</p>
-      <p>Team Size: 2–4</p>
-      <p>Prize Pool: ₹4,000</p>
-    </div>
-
-    <div class="event-card">
-      <span class="event-number">05</span>
-      <h3>Code Battle</h3>
-      <p>Date: 09/12/2026</p>
-      <p>Team Size: 1–2</p>
-      <p>Prize Pool: ₹3,500</p>
-    </div>
-
-    <div class="event-card">
-      <span class="event-number">06</span>
-      <h3>Bug Squash</h3>
-      <p>Date: 09/12/2026</p>
-      <p>Team Size: 1–2</p>
-      <p>Prize Pool: ₹3,500</p>
-    </div>
-
-    <div class="event-card">
-      <span class="event-number">07</span>
-      <h3>Capture The Flag</h3>
-      <p>Date: 10/12/2026</p>
-      <p>Team Size: 1–2</p>
-      <p>Prize Pool: ₹3,000</p>
-    </div>
-
+    <span class="art-label label-top">SYSTEM ONLINE ●</span>
+    <span class="art-label label-bottom">CURIOSITY IS THE ENGINE</span>
   </div>
 </section>
+
+<section class="stats-strip">
+  <div><strong>07</strong><span>TECHNICAL EVENTS</span></div>
+  <div><strong>₹33K</strong><span>COMBINED LISTED EVENT PRIZES</span></div>
+  <div><strong>YOU</strong><span>ARE THE NEXT BUILDER</span></div>
+</section>
+
+<section class="section content-section" id="events">
+
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+      <h2>Events that spark<br><span class="gradient-text">big ideas.</span></h2>
+    </div>
+    <p class="section-intro">
+      Find your arena, team up and put your skills to the test.
+      Explore all seven technical events at RoboFiesta 2026.
+    </p>
+  </div>
+
+  <div class="event-tools">
+    <label class="search-box">
+      <span>⌕</span>
+      <input id="eventSearch" type="search" placeholder="Search events..." aria-label="Search events">
+    </label>
+
+    <div class="filter-buttons">
+      <button class="filter active" data-filter="all">All Events</button>
+      <button class="filter" data-filter="robotics">Robotics</button>
+      <button class="filter" data-filter="coding">Coding</button>
+      <button class="filter" data-filter="web">Web</button>
+      <button class="filter" data-filter="auction">Auction</button>
+      <button class="filter" data-filter="ctf">Cybersecurity</button>
+    </div>
+  </div>
+
+  <div class="event-grid" id="eventGrid">
+
+    <article class="event-card" data-category="robotics" data-search="robo race robotics">
+      <div class="card-top"><span class="event-number">EVENT / 01</span><span class="event-icon">🤖</span></div>
+      <p class="card-category">ROBOTICS · SPEED</p>
+      <h3>Robo Race</h3>
+      <p>Navigate challenging tracks and showcase your robot's speed, control and precision.</p>
+      <div class="event-facts">
+        <span>DATE <b>09 DEC 2026</b></span>
+        <span>TEAM SIZE <b>1–4</b></span>
+        <span>PRIZE POOL <b>₹8,000</b></span>
+      </div>
+    </article>
+
+    <article class="event-card" data-category="robotics" data-search="robo sumo robot battle">
+      <div class="card-top"><span class="event-number">EVENT / 02</span><span class="event-icon">⚙</span></div>
+      <p class="card-category">ROBOTICS · BATTLE</p>
+      <h3>Robo Sumo</h3>
+      <p>Build and control a robot to compete in an exciting sumo-style robotics challenge.</p>
+      <div class="event-facts">
+        <span>DATE <b>09 DEC 2026</b></span>
+        <span>TEAM SIZE <b>1–4</b></span>
+        <span>PRIZE POOL <b>₹6,000</b></span>
+      </div>
+    </article>
+
+    <article class="event-card" data-category="web" data-search="build your web web development frontend">
+      <div class="card-top"><span class="event-number">EVENT / 03</span><span class="event-icon">🌐</span></div>
+      <p class="card-category">WEB · DEVELOPMENT</p>
+      <h3>Build Your Web</h3>
+      <p>Turn creative ideas into engaging and functional web experiences with your team.</p>
+      <div class="event-facts">
+        <span>DATE <b>09 DEC 2026</b></span>
+        <span>TEAM SIZE <b>1–4</b></span>
+        <span>PRIZE POOL <b>₹5,000</b></span>
+      </div>
+    </article>
+
+    <article class="event-card" data-category="auction" data-search="tech auction technology strategy">
+      <div class="card-top"><span class="event-number">EVENT / 04</span><span class="event-icon">◆</span></div>
+      <p class="card-category">STRATEGY · TECHNOLOGY</p>
+      <h3>Tech Auction</h3>
+      <p>Use strategy, teamwork and smart decisions in this technology-themed auction event.</p>
+      <div class="event-facts">
+        <span>DATE <b>10 DEC 2026</b></span>
+        <span>TEAM SIZE <b>2–4</b></span>
+        <span>PRIZE POOL <b>₹4,000</b></span>
+      </div>
+    </article>
+
+    <article class="event-card" data-category="coding" data-search="code battle coding programming competition">
+      <div class="card-top"><span class="event-number">EVENT / 05</span><span class="event-icon">⌘</span></div>
+      <p class="card-category">CODING · SPEED · LOGIC</p>
+      <h3>Code Battle</h3>
+      <p>Think fast, write clean code and solve timed programming challenges.</p>
+      <div class="event-facts">
+        <span>DATE <b>09 DEC 2026</b></span>
+        <span>TEAM SIZE <b>1–2</b></span>
+        <span>PRIZE POOL <b>₹3,500</b></span>
+      </div>
+    </article>
+
+    <article class="event-card" data-category="coding" data-search="bug squash debugging syntax errors">
+      <div class="card-top"><span class="event-number">EVENT / 06</span><span class="event-icon">⌁</span></div>
+      <p class="card-category">DEBUGGING · LOGIC</p>
+      <h3>Bug Squash</h3>
+      <p>Track down tricky errors, understand the logic and turn broken code into working solutions.</p>
+      <div class="event-facts">
+        <span>DATE <b>09 DEC 2026</b></span>
+        <span>TEAM SIZE <b>1–2</b></span>
+        <span>PRIZE POOL <b>₹3,500</b></span>
+      </div>
+    </article>
+
+    <article class="event-card" data-category="ctf" data-search="capture the flag cybersecurity security hacking">
+      <div class="card-top"><span class="event-number">EVENT / 07</span><span class="event-icon">⚑</span></div>
+      <p class="card-category">CYBERSECURITY · CHALLENGE</p>
+      <h3>Capture The Flag</h3>
+      <p>Test cybersecurity skills, solve security puzzles and uncover hidden flags.</p>
+      <div class="event-facts">
+        <span>DATE <b>10 DEC 2026</b></span>
+        <span>TEAM SIZE <b>1–2</b></span>
+        <span>PRIZE POOL <b>₹3,000</b></span>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="small-note">
+    Event descriptions are introductory. Please verify official rules, prizes,
+    registration and timings with the organizers.
+  </p>
+</section>
+
+<section class="schedule-section" id="schedule">
+  <div class="section schedule-inner">
+    <div>
+      <p class="eyebrow">PLAN YOUR VISIT</p>
+      <h2>Two days.<br><span class="gradient-text">Many possibilities.</span></h2>
+      <p class="section-intro">
+        RoboFiesta technical events are listed for December 9 and 10, 2026.
+        Confirm individual event schedules with the organizers.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <time>09 DEC 2026</time>
+        <div><b>Day One</b><span>Robo Race, Robo Sumo, Build Your Web, Code Battle and Bug Squash.</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <time>10 DEC 2026</time>
+        <div><b>Day Two</b><span>Tech Auction and Capture The Flag.</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <time>RVITM</time>
+        <div><b>Venue</b><span>RV Institute of Technology and Management. Confirm exact venue details with organizers.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="about-panel">
+    <div class="about-symbol">✳</div>
+    <div>
+      <p class="eyebrow">MORE THAN A FEST</p>
+      <h2>Curiosity meets<br><span class="gradient-text">creation.</span></h2>
+      <p>
+        RoboFiesta brings people together to explore technology, experiment
+        with ideas and learn by building. Whether you love coding, robotics
+        or solving problems, there is a challenge waiting for you.
+      </p>
+      <a class="button button-primary" href="#events">Explore Challenges ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section register-section" id="register">
+  <div class="register-copy">
+    <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+    <h2>Ready to<br><span class="gradient-text">join in?</span></h2>
+    <p>Explore the events and prepare your team for RoboFiesta 2026.</p>
+    <div class="register-note">
+      Official registration URL and organizer contact details should be
+      added here once verified.
+    </div>
+  </div>
+
+  <form class="registration-form" id="registrationForm">
+    <h3>Registration Interest <span>DEMO</span></h3>
+
+    <label>Full Name
+      <input name="name" type="text" placeholder="Your name" required minlength="2">
+    </label>
+
+    <label>Email Address
+      <input name="email" type="email" placeholder="you@example.com" required>
+    </label>
+
+    <label>Choose an Event
+      <select name="event" required>
+        <option value="">Select an event</option>
+        <option>Robo Race</option>
+        <option>Robo Sumo</option>
+        <option>Build Your Web</option>
+        <option>Tech Auction</option>
+        <option>Code Battle</option>
+        <option>Bug Squash</option>
+        <option>Capture The Flag</option>
+      </select>
+    </label>
+
+    <label>Team Name (Optional)
+      <input name="team" type="text" placeholder="Your team name">
+    </label>
+
+    <button class="button button-primary submit-button" type="submit">
+      Preview Registration ↗
+    </button>
+
+    <p class="form-message" id="formMessage" role="status"></p>
+    <p class="privacy-note">Demo only · No information is sent or stored.</p>
+  </form>
+</section>
+
+<section class="faq-section section">
+  <div>
+    <p class="eyebrow">GOOD TO KNOW</p>
+    <h2>Quick <span class="gradient-text">answers.</span></h2>
+  </div>
+
+  <div class="faq-list">
+    <details>
+      <summary>Where will RoboFiesta take place?</summary>
+      <p>RV Institute of Technology and Management. Confirm the exact venue and room details with organizers.</p>
+    </details>
+
+    <details>
+      <summary>Can I participate with teammates?</summary>
+      <p>Team sizes vary by event. Check the individual event card for the listed team size.</p>
+    </details>
+
+    <details>
+      <summary>How do I register?</summary>
+      <p>The registration form here is only a demo. Use the official event registration link when provided by organizers.</p>
+    </details>
+
+    <details>
+      <summary>Which events happen on December 10?</summary>
+      <p>Tech Auction and Capture The Flag are listed for December 10, 2026.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <a class="brand" href="#home">
+    <span class="brand-mark">R</span>
+    <span>ROBO<span class="accent">FIESTA</span><small>2026 · BUILD THE FUTURE</small></span>
+  </a>
+
+  <p>Made for curious minds and future builders.</p>
+  <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  <small class="footer-disclaimer">Student website project · Verify event details with official organizers.</small>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  mainNav.classList.toggle("open");
+  menuToggle.setAttribute(
+    "aria-expanded",
+    mainNav.classList.contains("open")
+  );
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Event search and category filtering
+const searchInput = document.getElementById("eventSearch");
+const filterButtons = document.querySelectorAll(".filter");
+const eventCards = document.querySelectorAll(".event-card");
+
+let activeFilter = "all";
+
+function filterEvents() {
+  const searchText = searchInput.value.toLowerCase().trim();
+
+  eventCards.forEach(card => {
+    const category = card.dataset.category;
+    const searchable = (
+      card.dataset.search + " " + card.innerText
+    ).toLowerCase();
+
+    const matchesCategory =
+      activeFilter === "all" || category === activeFilter;
+
+    const matchesSearch = searchable.includes(searchText);
+
+    card.style.display =
+      matchesCategory && matchesSearch ? "" : "none";
+  });
+}
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+    filterEvents();
+  });
+});
+
+searchInput.addEventListener("input", filterEvents);
+
+// Demo registration form
+const registrationForm = document.getElementById("registrationForm");
+const formMessage = document.getElementById("formMessage");
+
+registrationForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!registrationForm.checkValidity()) {
+    registrationForm.reportValidity();
+    return;
+  }
+
+  const formData = new FormData(registrationForm);
+  const name = formData.get("name");
+  const selectedEvent = formData.get("event");
+
+  formMessage.textContent =
+    `Thanks ${name}! Your demo interest for ${selectedEvent} has been previewed. No registration was submitted.`;
+
+  registrationForm.reset();
+});
+</script>
 
 </body>
 </html>
