@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore RoboFiesta 2026 — a celebration of robotics, coding and innovation." />
+  <title>RoboFiesta 2026 | Build the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="RoboFiesta home"><span class="brand-mark">R</span><span>ROBO<span class="accent">FIESTA</span><small>2026 · BUILD THE FUTURE</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#about">About</a><a class="nav-cta" href="#register">Register</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-grid"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> THE ROBOTICS & INNOVATION FEST</p>
+        <h1>Imagine it.<br /><span class="gradient-text">Build it.</span><br />Bring it to life.</h1>
+        <p class="hero-description">A meeting ground for curious minds, creative coders and future builders. Explore challenges, meet innovators and make something extraordinary.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#events">Explore events <span>↗</span></a><a class="button button-ghost" href="#about">Discover RoboFiesta</a></div>
+        <div class="hero-meta"><div><strong>09 DEC</strong><span>2026 · FEST DATE</span></div><div><strong>RVITM</strong><span>VENUE · CONFIRM DETAILS</span></div><div><strong>IDEAS → IMPACT</strong><span>THE ROBOFIESTA SPIRIT</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative futuristic robot illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="robot"><div class="antenna"></div><div class="robot-head"><div class="ear ear-left"></div><div class="ear ear-right"></div><div class="eyes"><i></i><i></i></div><div class="robot-mouth"></div></div><div class="robot-neck"></div><div class="robot-body"><span class="core"></span><i class="body-line"></i></div><div class="robot-arm arm-left"></div><div class="robot-arm arm-right"></div></div><span class="art-label label-top">SYSTEM ONLINE <b>●</b></span><span class="art-label label-bottom">CURIOSITY IS THE ENGINE</span></div>
+      <div class="scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
+    </section>
+
+    <section class="stats-strip" aria-label="Festival highlights"><div><strong>01</strong><span>ONE DAY OF IDEAS</span></div><div><strong>∞</strong><span>WAYS TO INNOVATE</span></div><div><strong>YOU</strong><span>ARE THE NEXT BUILDER</span></div></section>
+
+    <section class="section content-section" id="events">
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR CHALLENGE</p><h2>Events that spark<br /><span class="gradient-text">big ideas.</span></h2></div><p class="section-intro">Find your arena, team up and put your skills to the test. Select an event to see its details.</p></div>
+      <div class="event-tools"><label class="search-box"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search events..." aria-label="Search events" /></label><div class="filter-buttons" role="group" aria-label="Filter events"><button class="filter active" data-filter="all">All events</button><button class="filter" data-filter="coding">Coding</button><button class="filter" data-filter="debugging">Debugging</button></div></div>
+      <div class="event-grid" id="eventGrid">
+        <article class="event-card" data-category="coding" data-search="code battle coding programming competition"><div class="card-top"><span class="event-number">EVENT / 01</span><span class="event-icon">⌘</span></div><p class="card-category">CODING · SPEED · LOGIC</p><h3>Code Battle</h3><p>Think fast, write clean code and solve timed programming challenges alongside fellow coders.</p><div class="event-facts"><span>TEAM SIZE <b>1–2</b></span><span>FORMAT <b>Timed rounds</b></span></div><button class="text-button details-button" data-event="code">View event details <span>↗</span></button></article>
+        <article class="event-card featured-card" data-category="debugging" data-search="bug squash debugging syntax logic bugs"><div class="card-top"><span class="event-number">EVENT / 02</span><span class="event-icon">⌁</span></div><p class="card-category">DEBUGGING · LOGIC · PRECISION</p><h3>Bug Squash</h3><p>Track down tricky errors, understand the logic and turn broken code into working solutions.</p><div class="event-facts"><span>TEAM SIZE <b>1–2</b></span><span>FORMAT <b>3 rounds</b></span></div><button class="text-button details-button" data-event="bug">View event details <span>↗</span></button></article>
+      </div>
+      <p class="small-note">Event information shown here is a starter draft. Organizers should verify rules, prizes, contacts and registration details before publishing.</p>
+    </section>
+
+    <section class="schedule-section" id="schedule"><div class="section schedule-inner"><div><p class="eyebrow">PLAN YOUR DAY</p><h2>One day.<br /><span class="gradient-text">Many possibilities.</span></h2><p class="section-intro">Check back for the confirmed fest timetable. The sample Build Your Web schedule below is included as a project reference.</p></div><div class="timeline"><div class="timeline-item"><time>11:00 AM</time><div><b>Build begins</b><span>Choose a problem statement and start creating.</span></div></div><div class="timeline-item"><time>11:30 AM – 3:00 PM</time><div><b>Build & commit</b><span>Push meaningful progress every 30 minutes.</span></div></div><div class="timeline-item"><time>3:00 PM</time><div><b>Submission deadline</b><span>Live URL, repository and demo video due.</span></div></div><div class="timeline-item"><time>After 3:00 PM</time><div><b>Judging</b><span>Show the working project to the judges.</span></div></div></div></div></section>
+
+    <section class="section content-section about-section" id="about"><div class="about-panel"><div class="about-symbol">✳</div><div><p class="eyebrow">MORE THAN A FEST</p><h2>Curiosity meets<br /><span class="gradient-text">creation.</span></h2><p>RoboFiesta brings people together to explore technology, experiment with ideas and learn by building. Whether you love code, robots or solving problems, there is a place to start.</p><a class="text-button" href="#register">Be part of it <span>↗</span></a></div></div></section>
+
+    <section class="section register-section" id="register"><div class="register-copy"><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Ready to<br /><span class="gradient-text">join in?</span></h2><p>Use this demo form to preview the registration experience. It does not send or save personal information.</p><div class="register-note">✦ Official registration link and organizer contact: <b>to be added by organizers</b>.</div></div><form class="registration-form" id="registrationForm" novalidate><h3>Interest form <span>DEMO</span></h3><label>Full name<input name="name" type="text" placeholder="Your name" required minlength="2" /></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>Choose an event<select name="event" required><option value="">Select an event</option><option>Code Battle</option><option>Bug Squash</option></select></label><label>Team name <span class="optional">(optional)</span><input name="team" type="text" placeholder="Your team name" /></label><button class="button button-primary submit-button" type="submit">Preview registration <span>↗</span></button><p class="form-message" id="formMessage" role="status" aria-live="polite"></p><p class="privacy-note">Demo only · No data is transmitted or stored.</p></form></section>
+
+    <section class="faq-section section"><div><p class="eyebrow">GOOD TO KNOW</p><h2>Quick <span class="gradient-text">answers.</span></h2></div><div class="faq-list"><details><summary>Where will RoboFiesta take place?</summary><p>The provided event brief lists RVITM as the venue. Confirm the full address and room details with the organizers before publishing.</p></details><details><summary>Can I participate with a teammate?</summary><p>The event information supplied for Code Battle and Bug Squash lists a team size of 1–2 members.</p></details><details><summary>Where can I find official registration?</summary><p>The official registration URL and organizer contact should be added here once confirmed.</p></details></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">R</span><span>ROBO<span class="accent">FIESTA</span><small>2026 · BUILD THE FUTURE</small></span></a><p>Made for curious minds and future builders.</p><a href="#home" class="back-top">BACK TO TOP ↑</a><small class="footer-disclaimer">Unofficial student project prototype · Confirm all event information with organizers.</small></footer>
+
+  <dialog class="event-dialog" id="eventDialog"><button class="dialog-close" id="dialogClose" aria-label="Close details">×</button><p class="eyebrow">EVENT DETAILS</p><h2 id="dialogTitle">Event</h2><p id="dialogDescription"></p><div class="dialog-facts" id="dialogFacts"></div><p class="small-note">Confirm the final rules, prize details and contact with the organizers.</p><a class="button button-primary" href="#register" id="dialogRegister">Go to interest form <span>↗</span></a></dialog>
+</body>
+</html>
